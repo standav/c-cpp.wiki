@@ -56,9 +56,9 @@ int main(int argc, char **argv) {
 
 ```c
 int main(int argc, char **argv) {
-int a = 4;
-printf("%d\n", a);
-return 0;
+    int a = 4;
+    printf("%d\n", a);
+    return 0;
 }
 ```
 
@@ -66,50 +66,50 @@ return 0;
 
 ```c
 for (j = 0; j < NUM_COLS; j++) {
-for (i = 0; i < NUM_ROWS; i++) {
-array[i][j] += 1;
-}
+    for (i = 0; i < NUM_ROWS; i++) {
+        array[i][j] += 1;
+    }
 }
 ```
 
 ```c
 for (i = 0; i < NUM_ROWS; i++) {
-for (j = 0; j < NUM_COLS; j++) {
-array[i][j] += 1;
-}
+    for (j = 0; j < NUM_COLS; j++) {
+        array[i][j] += 1;
+    }
 }
 ```
 
 ### Blokování cache
 ```c
-void matrixproduct(double *a, double *b, double *c, int n){
-int i,j,k;
-for(i=0; i<n; i++){
-for(j=0; j<n; j++){
-for(k=0; k<n; k++){
-c[i*n+j] += a[i*n+k]*b[k*n+j];
-}
-}
-}
+void matrixproduct(double *a, double *b, double *c, int n) {
+    int i,j,k;
+    for(i=0; i<n; i++) {
+        for(j=0; j<n; j++) {
+            for(k=0; k<n; k++) {
+               c[i*n+j] += a[i*n+k]*b[k*n+j];
+            }
+        }
+    }
 }
 ```
 
 ```c
-void matrixproduct(double *a, double *b, double *c, int n){
-int i,j,k;
-for(i=0; i<n; i+=B){
-for(j=0; j<n; j+=B){
-for(k=0; k<n; k+B){
-//Dealing with the product of the block
-for(i2=i; i2<i+B; i2++){
-for(j2=j; j2<j+B; j2++){
-for(k2=k; k2<k+B; k2++){
-c[i2*n+j2] += a[i2*n+k2]*b[k2*n+j2];
-}
-}
-}
-}
-}
-}
+void matrixproduct(double *a, double *b, double *c, int n) {
+    int i,j,k;
+    for(i=0; i<n; i+=B) {
+        for(j=0; j<n; j+=B) {
+            for(k=0; k<n; k+B) {
+                // Dealing with the product of the block
+                for(i2=i; i2<i+B; i2++) {
+                    for(j2=j; j2<j+B; j2++) {
+                        for(k2=k; k2<k+B; k2++) {
+                            c[i2*n+j2] += a[i2*n+k2]*b[k2*n+j2];
+                        }
+                    }
+                }
+            }
+        }
+    }
 }
 ```
